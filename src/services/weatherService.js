@@ -37,11 +37,11 @@ export const fetchWeatherData = async (url, setData, cacheType, lat, lon) => {
 };
 
 export const fetchCurrentWeather = (lat, lon, setApiData) => {
-  const url = `//api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${process.env.REACT_APP_WEATHER_API_KEY}&units=metric`;
+  const url = `//api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${import.meta.env.VITE_WEATHER_API_KEY}&units=metric`;
   return fetchWeatherData(url, setApiData, "current", lat, lon);
 };
 
 export const fetchForecastWeather = (lat, lon, setApiDataForecast) => {
-  const url = `//api.openweathermap.org/data/2.5/forecast/daily?lat=${lat}&lon=${lon}&cnt=16&appid=${process.env.REACT_APP_WEATHER_API_KEY}&units=metric`;
+  const url = `//api.openweathermap.org/data/2.5/forecast/daily?lat=${lat}&lon=${lon}&cnt=16&appid=${import.meta.env.VITE_WEATHER_API_KEY}&units=metric`;
   return fetchWeatherData(url, setApiDataForecast, "forecast", lat, lon);
 };
